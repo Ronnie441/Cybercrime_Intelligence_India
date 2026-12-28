@@ -124,3 +124,105 @@ ggplot(yearly_growth,aes(
 
 # 05. Top 5 Increasing Crime Categories
 top_5_crimes_increase[,c("Crime_Head","Year_2020","Year_2024","Change_2020_2024")]
+
+# Create top 5 increasing crime chart
+ggplot(top_5_crimes_increase,aes(
+  x = reorder(Crime_Head,Change_2020_2024),
+  y = Change_2020_2024
+))+
+  geom_col(fill = "#6A0DAD")+
+  geom_text(
+    aes(label = scales::comma(Change_2020_2024)),
+    hjust = -0.2,
+    size = 3.5
+  )+
+  coord_flip()+
+  labs(
+    title = "Top 5 Increasing Cybercrime Categories (2020-2024)",
+    x = "Crime Category",
+    y = "Increase in Reported Cases"
+  )+
+  expand_limits(y = max(top_5_crimes_increase$Change_2020_2024)+1.15)+
+  scale_y_continuous(labels = scales::comma)+
+  theme_minimal()
+
+# 06. Top 5 decreasing crime categories
+top_5_crimes_decrease[,c("Crime_Head","Year_2020","Year_2024","Change_2020_2024")]
+
+# create chart
+ggplot(top_5_crimes_decrease,aes(
+  x = reorder(Crime_Head,Change_2020_2024),
+  y = Change_2020_2024
+))+
+  geom_col(fill = "#8A2BE2")+
+  geom_text(
+    aes(label = scales::comma(Change_2020_2024)),
+    hjust = 1.2,
+    size = 3.5
+  )+
+  coord_flip()+
+  labs(
+    title = "Top 5 Decreasing Cybercrime Categories(2020-2024)",
+    x = "Crime Category",
+    y = "Change in Reported Cases"
+  )+
+  theme_minimal()
+
+# 07. crime category contribution 2024
+# prepare data
+crime_share <- individual_crimes[individual_crimes$Year_2024 > 0,
+                                 c("Crime_Head","Year_2024")]
+
+#display top 5
+head(crime_share[order(-crime_share$Year_2024),],5)
+
+# prepare donut chart
+#calculate percentage contribution
+total_cases_2024 <- sum(individual_crimes$Year_2024)
+top_5_share <- head(crime_share[order(-crime_share$Year_2024),],5)
+
+#calculate remaining category
+other_cases <- total_cases_2024 - sum(top_5_share$Year_2024)
+
+# combine data
+donut_data <- rbind(
+  top_5_share,
+  data.frame(
+    Crime_Head = "Other category",
+    Year_2024 = other_cases
+  )
+)
+
+#calculate percentage
+donut_data$Percentage <- (donut_data$Year_2024/ total_cases_2024) * 100
+
+#display final data
+donut_data
+
+# create donut chart
+ggplot(donut_data,aes(
+  x = 2,
+  y = Percentage,
+  fill = Crime_Head
+))+
+  geom_col(width = 0.8, colour = "white")+
+  coord_polar(theta = "y")+
+  xlim(0.5,2.5)+
+  geom_text(
+     aes(label = paste0(round(Percentage,1),"%")),
+     position = position_stack(vjust = 0.5),
+     size = 3
+  )+
+  scale_fill_manual(values = c(
+    "#6A0DAD",
+    "#8A2BE2",
+    "#4B0082",
+    "#9B5DE5",
+    "#4A0A7A",
+    "#DCC6FF"
+  ))+
+  labs(
+    title = "Contribution of Cybercrime categories in India 2024",
+    fill = "Crime Category"
+  )+
+  theme_minimal()
