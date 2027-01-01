@@ -120,18 +120,28 @@ Together, these three categories accounted for approximately 84.35% of reported 
 - 20 States/UTs experienced a decrease in their contribution.
 - Telangana recorded the highest national contribution in 2024, at approximately 26.71%.
 
-Data Visualizations
+## Data Visualizations
 
-The project includes seven visualizations developed using ggplot2:
+### 1. Top 10 Cybercrime Categories (2024)
+![Top 10 Crime Categories](Plots/01_top_crime_categories.png)
 
-1. Top 10 Cybercrime Categories (2024)
-2. Year-wise Cybercrime Trend (2020–2024)
-3. Top 10 States/UTs (2024)
-4. Year-wise Cybercrime Growth Rate
-5. Top 5 Increasing Crime Categories
-6. Top 5 Decreasing Crime Categories
-7. Crime Category Contribution (2024)
+### 2. Year-wise Cybercrime Trend (2020–2024)
+![Yearly Cybercrime Trend](Plots/02_yearly_cybercrime_trend.png)
 
+### 3. Top 10 States/UTs (2024)
+![Top 10 States](Plots/03_top_10_states.png)
+
+### 4. Year-wise Cybercrime Growth Rate
+![Cybercrime Growth Rate](Plots/04_yearly_growth_rate.png)
+
+### 5. Top 5 Increasing Crime Categories
+![Increasing Crime Categories](Plots/05_increasing_crime_categories.png)
+
+### 6. Top 5 Decreasing Crime Categories
+![Decreasing Crime Categories](Plots/06_decreasing_crime_categories.png)
+
+### 7. Crime Category Contribution (2024)
+![Crime Category Contribution](Plots/07_crime_category_contribution.png)
 Data Quality and Limitations
 
 - The analysis is based on reported cybercrime cases, not the actual total incidence of cybercrime.
