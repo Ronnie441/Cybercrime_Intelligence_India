@@ -8,7 +8,7 @@ top_10_crimes[,c("Crime_Head","Year_2024")]
 
 # Create horizontal bar chart
 
-ggplot(top_10_crimes,aes(
+plot_01<- ggplot(top_10_crimes,aes(
   x = reorder(Crime_Head,Year_2024),
   y = Year_2024
 )) + 
@@ -39,7 +39,7 @@ yearly_trend <- data.frame(
 yearly_trend
 
 # Create Year-wise trend line chart
-ggplot(yearly_trend,aes(
+plot_02<-ggplot(yearly_trend,aes(
   x = Year,
   y = Total_Cases
 )) +
@@ -72,7 +72,7 @@ top_10_states[,c("State_UT","Year_2024")]
 
 # Create horizontal bar chart
 
-ggplot(top_10_states,aes(
+plot_03<-ggplot(top_10_states,aes(
   x = reorder(State_UT, Year_2024),
   y = Year_2024
 ))+
@@ -103,7 +103,7 @@ yearly_growth <- data.frame(
 yearly_growth
 
 # Create yearly growth  rate bar chart
-ggplot(yearly_growth,aes(
+plot_04<-ggplot(yearly_growth,aes(
   x = Year,
   y = Growth_Rate
 ))+
@@ -126,7 +126,7 @@ ggplot(yearly_growth,aes(
 top_5_crimes_increase[,c("Crime_Head","Year_2020","Year_2024","Change_2020_2024")]
 
 # Create top 5 increasing crime chart
-ggplot(top_5_crimes_increase,aes(
+plot_05<-ggplot(top_5_crimes_increase,aes(
   x = reorder(Crime_Head,Change_2020_2024),
   y = Change_2020_2024
 ))+
@@ -150,7 +150,7 @@ ggplot(top_5_crimes_increase,aes(
 top_5_crimes_decrease[,c("Crime_Head","Year_2020","Year_2024","Change_2020_2024")]
 
 # create chart
-ggplot(top_5_crimes_decrease,aes(
+plot_06<-ggplot(top_5_crimes_decrease,aes(
   x = reorder(Crime_Head,Change_2020_2024),
   y = Change_2020_2024
 ))+
@@ -200,7 +200,7 @@ donut_data$Percentage <- (donut_data$Year_2024/ total_cases_2024) * 100
 donut_data
 
 # create donut chart
-ggplot(donut_data,aes(
+plot_07<-ggplot(donut_data,aes(
   x = 2,
   y = Percentage,
   fill = Crime_Head
